@@ -1,13 +1,9 @@
-import { defineConfig } from '@prisma/config';
-import 'dotenv/config';
+import { defineConfig } from "prisma/config";
 
 export default defineConfig({
-    schema: 'prisma/schema.prisma',
-    datasource: {
-        provider: 'postgresql',
-        url: process.env.DATABASE_URL
-    },
-    migrations: {
-        seed: 'node prisma/seed.js'
-    }
+  schema: "prisma/schema.prisma",
+  envFile: ".env",   // เพิ่มบรรทัดนี้
+  datasource: {
+    url: process.env.DATABASE_URL,
+  },
 });
